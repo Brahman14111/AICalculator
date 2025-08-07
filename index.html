@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber X Calculations - Advanced Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="https://img.icons8.com/?size=80&id=fOjdSPYNLycf&format=png" type="image/x-icon">
+
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-title">
+                <i class="fas fa-calculator welcome-icon"></i>
+                Welcome to Modern AI Calculator
+            </div>
+            <div class="welcome-animation">
+                <div class="calculator-visual">
+                    <div class="calc-screen">
+                        <div class="calc-display">2025</div>
+                    </div>
+                    <div class="calc-buttons">
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                        <div class="calc-btn"></div>
+                    </div>
+                </div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text">Loading Amazing Features...</div>
+            </div>
+            <div class="welcome-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+    </div>
+<!-- /End of Welcome Screen -->
+
+
+    <!-- Main Calculator -->
+    <div class="calculator-container" id="main-calculator" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">
+                <i class="fas fa-calculator"></i>
+                Cyber X Calculations
+            </h1>
+            <p class="subtitle">Advanced Multi-Mode Calculator</p>
+        </div> 
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="normal">
+                <i class="fas fa-plus-minus"></i>
+                Normal
+            </button>
+            <button class="mode-btn" data-mode="scientific">
+                <i class="fas fa-atom"></i>
+                Scientific
+            </button>
+            <button class="mode-btn" data-mode="ai">
+                <i class="fas fa-brain"></i>
+                AI Calculator
+            </button>
+        </div>
+<!-- /End of Mode Selector -->
+ 
+        <!-- Calculator Display -->
+        <div class="calculator">
+            <div class="display-container">
+                <div class="mode-indicator">
+                    <span id="current-mode">Normal Mode</span>
+                </div>
+                <div class="display">
+                    <div class="expression" id="expression"></div>
+                    <div class="result" id="result">0</div>
+                </div>
+            </div>
+
+            <!-- Normal Mode Buttons -->
+            <div class="button-grid" id="normal-buttons">
+                <button class="btn clear" onclick="clearAll()">C</button>
+                <button class="btn clear" onclick="clearEntry()">CE</button>
+                <button class="btn operator" onclick="deleteLast()">⌫</button>
+                <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+                
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+                
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+                
+                <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+                
+                <button class="btn number" onclick="appendToDisplay('0')">0</button>
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                <button class="btn operator" onclick="calculatePercentage()">%</button>
+                <button class="btn equals" onclick="calculate()">=</button>
+            </div>
+
+            <!-- Scientific Mode Buttons -->
+            <div class="button-grid scientific-grid" id="scientific-buttons" style="display: none;">
+                <button class="btn clear" onclick="clearAll()">C</button>
+                <button class="btn clear" onclick="clearEntry()">CE</button>
+                <button class="btn operator" onclick="deleteLast()">⌫</button>
+                <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+                <button class="btn scientific" onclick="appendFunction('sin(')">sin</button>
+                
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+                <button class="btn scientific" onclick="appendFunction('cos(')">cos</button>
+                
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+                <button class="btn scientific" onclick="appendFunction('tan(')">tan</button>
+                
+                <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+                <button class="btn scientific" onclick="appendFunction('log(')">log</button>
+                
+                <button class="btn number" onclick="appendToDisplay('0')">0</button>
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                <button class="btn scientific" onclick="appendToDisplay('Math.PI')">π</button>
+                <button class="btn equals" onclick="calculate()">=</button>
+                <button class="btn scientific" onclick="appendFunction('ln(')">ln</button>
+                
+                <button class="btn scientific" onclick="appendToDisplay('(')">(</button>
+                <button class="btn scientific" onclick="appendToDisplay(')')">)</button>
+                <button class="btn scientific" onclick="appendToDisplay('Math.E')">e</button>
+                <button class="btn scientific" onclick="appendFunction('sqrt(')">√</button>
+                <button class="btn scientific" onclick="appendToDisplay('**')">x^y</button>
+            </div>
+
+            <!-- AI Mode Buttons -->
+            <div class="button-grid ai-grid" id="ai-buttons" style="display: none;">
+                <button class="btn clear" onclick="clearAll()">C</button>
+                <button class="btn clear" onclick="clearEntry()">CE</button>
+                <button class="btn operator" onclick="deleteLast()">⌫</button>
+                <button class="btn ai" onclick="showMatrixInput()">Matrix</button>
+                <button class="btn ai" onclick="calculateSigmoid()">Sigmoid</button>
+                
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+                <button class="btn ai" onclick="calculateSoftmax()">Softmax</button>
+                
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+                <button class="btn ai" onclick="calculateReLU()">ReLU</button>
+                
+                <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+                <button class="btn ai" onclick="calculateTanh()">Tanh</button>
+                
+                <button class="btn number" onclick="appendToDisplay('0')">0</button>
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                <button class="btn number" onclick="appendToDisplay(',')">,</button>
+                <button class="btn equals" onclick="calculate()">=</button>
+                <button class="btn ai" onclick="calculateMSE()">MSE</button>
+                
+                <button class="btn ai" onclick="normalizeVector()">Normalize</button>
+                <button class="btn ai" onclick="calculateMean()">Mean</button>
+                <button class="btn ai" onclick="calculateStdDev()">Std Dev</button>
+                <button class="btn ai" onclick="showVectorInput()">Vector</button>
+                <button class="btn ai" onclick="calculateCrossEntropy()">Cross Entropy</button>
+            </div>
+        </div>
+
+        <!-- AI Input Modals -->
+        <div id="matrix-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Matrix Operations</h3>
+                <div class="matrix-input">
+                    <label>Matrix A (comma-separated rows, semicolon-separated):</label>
+                    <textarea id="matrix-a" placeholder="1,2,3;4,5,6"></textarea>
+                    <label>Matrix B (for multiplication):</label>
+                    <textarea id="matrix-b" placeholder="1,2;3,4;5,6"></textarea>
+                    <div class="matrix-operations">
+                        <button onclick="multiplyMatrices()">Multiply A×B</button>
+                        <button onclick="transposeMatrix()">Transpose A</button>
+                        <button onclick="determinantMatrix()">Determinant A</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="vector-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Vector Operations</h3>
+                <div class="vector-input">
+                    <label>Vector (comma-separated):</label>
+                    <input type="text" id="vector-input" placeholder="1,2,3,4,5">
+                    <div class="vector-operations">
+                        <button onclick="calculateVectorMagnitude()">Magnitude</button>
+                        <button onclick="normalizeVectorInput()">Normalize</button>
+                        <button onclick="calculateDotProduct()">Dot Product</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Panel -->
+        <div class="history-panel" id="history-panel">
+            <div class="history-header">
+                <h3>Calculation History</h3>
+                <button onclick="clearHistory()" class="clear-history">Clear</button>
+            </div>
+            <div class="history-list" id="history-list"></div>
+        </div>
+
+        <!-- Toggle History Button -->
+        <button class="history-toggle" onclick="toggleHistory()">
+            <i class="fas fa-history"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
